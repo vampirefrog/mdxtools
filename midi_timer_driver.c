@@ -16,6 +16,6 @@ void midi_timer_driver_deinit(struct midi_timer_driver *driver) {
 
 int midi_timer_driver_tick(struct midi_timer_driver *driver) {
 	if(!driver->timer_driver.tick) return -1;
-	driver->timer_driver.tick((struct timer_driver *)&driver, driver->timer_driver.data_ptr);
+	driver->timer_driver.tick(&driver->timer_driver, driver->timer_driver.data_ptr);
 	return 0;
 }
