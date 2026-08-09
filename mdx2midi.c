@@ -65,7 +65,7 @@ int main(int argc, char **argv) {
 
 	for(int i = optind; i < argc; i++) {
 		struct midi_file midi_file;
-		midi_file_init(&midi_file, MIDI_FORMAT_MULTI_TRACKS, 16, 48);
+		midi_file_init(&midi_file, MIDI_FORMAT_MULTI_TRACKS, 16, 96);
 
 		for(int t = 0; t < 16; t++) {
 			struct midi_track *track = midi_file.tracks + t;
@@ -84,18 +84,17 @@ int main(int argc, char **argv) {
 		}
 
 		struct midi_track *first_track = midi_file_prepend_empty_track(&midi_file);
-		midi_track_write_time_signature(first_track, 0, 4, 2, 0, 0);
+		midi_track_write_time_signature(first_track, 0, 4, 2, 24, 8);
 		char buf[PATH_MAX];
 		snprintf(buf, sizeof(buf), "Converted from %s", argv[optind]);
 		midi_track_write_text(first_track, 0, buf, -1);
-		midi_track_write_track_end(first_track, 0);
 
 		struct mdx_driver mdx_driver;
 		struct midi_timer_driver timer_driver;
 		struct adpcm_midi_driver adpcm_driver;
 		struct fm_midi_driver fm_driver;
 
-		midi_timer_driver_init(&timer_driver);
+		midi_timer_driver_init(&timer_driver, &midi_file);
 		adpcm_midi_driver_init(&adpcm_driver, &midi_file);
 		fm_midi_driver_init(&fm_driver, &midi_file);
 		mdx_driver_init(
@@ -126,6 +125,7 @@ int main(int argc, char **argv) {
 
 		adpcm_midi_driver_end(&adpcm_driver);
 		fm_midi_driver_end(&fm_driver);
+		midi_timer_driver_end(&timer_driver);
 
 		if(!opt_output || !opt_output[0]) {
 			char midbuf[PATH_MAX];
