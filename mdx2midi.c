@@ -84,7 +84,7 @@ int main(int argc, char **argv) {
 		}
 
 		struct midi_track *first_track = midi_file_prepend_empty_track(&midi_file);
-		midi_track_write_time_signature(first_track, 0, 4, 2, 0, 0);
+		midi_track_write_time_signature(first_track, 0, 4, 2, 24, 8);
 		char buf[PATH_MAX];
 		snprintf(buf, sizeof(buf), "Converted from %s", argv[optind]);
 		midi_track_write_text(first_track, 0, buf, -1);
