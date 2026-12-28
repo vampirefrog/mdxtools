@@ -40,13 +40,13 @@ int main(int argc, char **argv) {
 			int16_t frame[2];
 			frame[0] = adpcm_decode(pdx.samples[i].data[j] & 0x0f, &st) << 3;
 			frame[1] = adpcm_decode(pdx.samples[i].data[j] >> 4, &st) << 3;
-			sf_write_short(file, frame, 1);
+			sf_write_short(file, frame, 2);
 		}
 		for(int j = 0; j < 24; j++) {
 			int16_t frame[2];
 			frame[0] = adpcm_decode(8, &st) << 3;
 			frame[1] = adpcm_decode(0, &st) << 3;
-			sf_write_short(file, frame, 1);
+			sf_write_short(file, frame, 2);
 		}
 
 		sf_close(file);
